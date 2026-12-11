@@ -1,4 +1,5 @@
 import { db } from "./storage";
+import { themes } from "./themes";
 import {
   defaultPreferences,
   type Book,
@@ -278,7 +279,7 @@ export function validateBackup(value: unknown): Backup {
   const prefs = value.preferences;
   if (
     !object(prefs) ||
-    !["light", "dark", "sepia"].includes(String(prefs.theme)) ||
+    !themes.some(({ id }) => id === prefs.theme) ||
     !["scroll", "pages"].includes(String(prefs.mode)) ||
     !["serif", "sans"].includes(String(prefs.font)) ||
     typeof prefs.fontSize !== "number" ||

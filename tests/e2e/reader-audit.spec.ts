@@ -285,14 +285,20 @@ test("offline contents, internal anchors, search, completion, bookmark relocatio
   for (const [name, theme] of [
     ["Night", "dark"],
     ["Paper", "sepia"],
+    ["Rosé Pine Dawn", "rose-pine-dawn"],
+    ["Rosé Pine", "rose-pine"],
     ["Day", "light"],
   ] as const) {
     await page.getByRole("button", { name, exact: true }).click();
     await expect(
       page.getByRole("button", { name, exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
-    expect(await page.locator("html").getAttribute("data-theme")).toBe(theme);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
   }
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    "content",
+    "#f8f7f2",
+  );
   await page.getByRole("slider", { name: "Reading width" }).focus();
   await page.keyboard.press("Tab");
   await expect(

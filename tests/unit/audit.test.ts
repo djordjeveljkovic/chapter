@@ -454,6 +454,16 @@ describe("backup portability and concurrent snapshots", () => {
     expect(await loadUpdates()).toEqual([]);
     expect((await loadReading(id)).bookmarks).toEqual([]);
   });
+  it.each(["rose-pine-dawn", "rose-pine"] as const)(
+    "restores the %s theme from a backup",
+    async (theme) => {
+      await savePreferences({ ...defaultPreferences, theme });
+      const backup = await exportBackup();
+      await savePreferences(defaultPreferences);
+      await importBackup(backup);
+      expect((await loadPreferences()).theme).toBe(theme);
+    },
+  );
   it("restores books with broken anchor warnings and rejects invalid metadata", () => {
     const book = makeBook();
     book.documents[chapterPath] += "\n[Broken](#absent)";

@@ -138,6 +138,7 @@ test("production manifest and all icons reopen with docs while fully offline", a
     start_url: `${base}#library`,
     scope: base,
     display: "standalone",
+    theme_color: "#f8f7f2",
   });
   expect(manifest.icons.map((icon: { sizes: string }) => icon.sizes)).toEqual([
     "192x192",
@@ -349,6 +350,7 @@ test("explicit app update preserves IndexedDB and another deployment cache", asy
 
 test("library stays within a 360px viewport with reduced motion", async ({
   page,
+  context,
 }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -361,15 +363,33 @@ test("library stays within a 360px viewport with reduced motion", async ({
   const footer = page.locator(".site-footer p");
   expect((await footer.boundingBox())!.width).toBeGreaterThan(180);
   await page.getByRole("button", { name: "Library settings" }).click();
-  await page.getByRole("button", { name: "Night", exact: true }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("button", { name: "Paper", exact: true }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "sepia");
+  const root = page.locator("html");
+  const themeColor = page.locator('meta[name="theme-color"]');
+  for (const [name, theme, color, scheme] of [
+    ["Night", "dark", "#1d241f", "dark"],
+    ["Paper", "sepia", "#f1e8d4", "light"],
+    ["Rosé Pine Dawn", "rose-pine-dawn", "#faf4ed", "light"],
+    ["Rosé Pine", "rose-pine", "#191724", "dark"],
+  ] as const) {
+    const option = page.getByRole("button", { name, exact: true });
+    await option.click();
+    await expect(option).toHaveAttribute("aria-pressed", "true");
+    await expect(root).toHaveAttribute("data-theme", theme);
+    await expect(root).toHaveCSS("color-scheme", scheme);
+    await expect(themeColor).toHaveAttribute("content", color);
+  }
+  expect(
+    await page.getByRole("dialog").evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
   expect(
     await page.evaluate(
       () => getComputedStyle(document.documentElement).scrollBehavior,
     ),
   ).toBe("auto");
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(root).toHaveAttribute("data-theme", "rose-pine");
+  await expect(themeColor).toHaveAttribute("content", "#191724");
 });
 
 test("360px reader keeps note controls and footer visible with an offline banner", async ({

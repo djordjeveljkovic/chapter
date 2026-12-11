@@ -34,6 +34,34 @@
   --accent: #8b9e7e;
   color-scheme: dark;
 }
+[data-theme="rose-pine-dawn"] {
+  --bg: #faf4ed;
+  --surface: #fffaf3;
+  --text: #575279;
+  --muted: #716c89;
+  --line: #dfdad9;
+  --green: #76568f;
+  --green-soft: #f2e9e1;
+  --accent: #907aa9;
+  --syntax-keyword: #76568f;
+  --syntax-string: #286983;
+  --syntax-number: #8a581e;
+  color-scheme: light;
+}
+[data-theme="rose-pine"] {
+  --bg: #191724;
+  --surface: #1f1d2e;
+  --text: #e0def4;
+  --muted: #908caa;
+  --line: #403d52;
+  --green: #c4a7e7;
+  --green-soft: #26233a;
+  --accent: #ebbcba;
+  --syntax-keyword: #c4a7e7;
+  --syntax-string: #9ccfd8;
+  --syntax-number: #f6c177;
+  color-scheme: dark;
+}
 * {
   box-sizing: border-box;
 }
@@ -43,6 +71,7 @@ html {
 }
 body {
   margin: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   color: var(--text);
   background: var(--bg);
   font: 14px/1.65 var(--font-sans);
@@ -914,6 +943,7 @@ progress {
 }
 .theme-choices {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 10px;
 }
@@ -923,14 +953,19 @@ progress {
   border: 1px solid var(--line);
   background: #fbfaf5;
   color: #374236;
+  white-space: nowrap;
 }
-.theme-choice.sepia {
+.theme-choice[data-theme="sepia"] {
   background: #eee2c9;
   color: #5e523f;
 }
-.theme-choice.dark {
+.theme-choice[data-theme="dark"] {
   background: #263029;
   color: #eeeede;
+}
+.theme-choice:is([data-theme="rose-pine-dawn"], [data-theme="rose-pine"]) {
+  background: var(--bg);
+  color: var(--text);
 }
 .theme-choice.selected {
   outline: 2px solid var(--green);
@@ -1423,7 +1458,6 @@ th {
   border-bottom: 0;
   border-top: 1px solid var(--line);
   justify-content: space-between;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
 }
 .reader-footer-tools,
 .chapter-navigation {
@@ -1608,17 +1642,17 @@ input[type="range"] {
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-literal {
-  color: #9b5876;
+  color: var(--syntax-keyword, #9b5876);
 }
 .hljs-string,
 .hljs-title,
 .hljs-name {
-  color: #5c8150;
+  color: var(--syntax-string, #5c8150);
 }
 .hljs-number,
 .hljs-attr,
 .hljs-variable {
-  color: #9a743d;
+  color: var(--syntax-number, #9a743d);
 }
 .hljs-comment {
   color: var(--muted);
@@ -1891,7 +1925,7 @@ input[type="range"] {
     gap: 10px;
   }
   .theme-choice {
-    flex: 1;
+    flex: 1 0 auto;
     padding: 10px 12px;
   }
   .toast {
@@ -1979,7 +2013,6 @@ input[type="range"] {
     min-height: 65px;
     padding: 8px 10px;
     gap: 4px;
-    padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
   .reader-footer-tools {
     gap: 0;

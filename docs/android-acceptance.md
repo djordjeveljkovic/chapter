@@ -18,6 +18,7 @@ This is the remaining hardware check. Automated Chromium tests do not establish 
 5. Swipe an ordinary page, then scroll a long code block and wide table. Their own scrolling should work without turning the reader page.
 6. Open the prompt toolkit offline, fill out a brief, copy a prompt, and download the template ZIP. Confirm that repository validation requires reconnection.
 7. Restore the backup and confirm bookmarks, notes, completion, appearance, and saved authoring brief. Reconnect and check book updates; decline applying an update initially to confirm the saved edition remains available.
+8. In the installed app, switch between **Rosé Pine Dawn** and **Rosé Pine** from the library and reader settings. Check that the system navigation area follows the theme and that your selection survives reopening offline.
 
 ## Result record
 
@@ -34,6 +35,7 @@ Resume sentence:
 Bookmarks save / return / survive reopening:
 Notes create / edit / return / survive reopening:
 Scroll / pages / typography / rotation:
+System bar / theme changes / survives reopening:
 Code / table independent scrolling:
 Offline navigation / search / local image:
 Offline prompts / ZIP:

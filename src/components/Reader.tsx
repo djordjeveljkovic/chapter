@@ -33,6 +33,7 @@ import { findChapter } from "../lib/format";
 import { loadReading, saveReading } from "../lib/storage";
 import { renderChapter } from "../lib/render";
 import Modal from "./Modal";
+import ThemeChoices from "./ThemeChoices";
 
 function textRange(element: Element, offset: number): Range | null {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
@@ -911,22 +912,10 @@ export default function Reader({
                   </fieldset>
                   <fieldset>
                     <legend>Theme</legend>
-                    <div className="theme-choices">
-                      {(["light", "sepia", "dark"] as const).map((theme) => (
-                        <button
-                          key={theme}
-                          className={`theme-choice ${theme} ${preferences.theme === theme ? "selected" : ""}`}
-                          aria-pressed={preferences.theme === theme}
-                          onClick={() => changePreferences({ theme })}
-                        >
-                          {theme === "light"
-                            ? "Day"
-                            : theme === "dark"
-                              ? "Night"
-                              : "Paper"}
-                        </button>
-                      ))}
-                    </div>
+                    <ThemeChoices
+                      selected={preferences.theme}
+                      onChange={(theme) => changePreferences({ theme })}
+                    />
                   </fieldset>
                   <fieldset>
                     <legend>Typeface</legend>

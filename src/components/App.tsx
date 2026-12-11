@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -68,6 +68,7 @@ import { registerOffline, verifyOfflineShell } from "../lib/offline";
 import Modal from "./Modal";
 import Reader from "./Reader";
 import Authoring, { IssueList } from "./Authoring";
+import ThemeChoices from "./ThemeChoices";
 
 interface Route {
   page: "library" | "create" | "read";
@@ -220,8 +221,13 @@ export default function App() {
       window.removeEventListener("appinstalled", installed);
     };
   }, [reload, notify]);
-  useEffect(() => {
-    document.documentElement.dataset.theme = preferences.theme;
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = preferences.theme;
+    const background = getComputedStyle(root).getPropertyValue("--bg").trim();
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", background);
   }, [preferences.theme]);
   const onPreferences = (prefs: Preferences) => {
     setPreferences(prefs);
@@ -1279,21 +1285,10 @@ export default function App() {
             </button>
           )}
           <h3>Library appearance</h3>
-          <div className="theme-choices">
-            {(["light", "sepia", "dark"] as const).map((theme) => (
-              <button
-                className={`theme-choice ${theme} ${preferences.theme === theme ? "selected" : ""}`}
-                key={theme}
-                onClick={() => onPreferences({ ...preferences, theme })}
-              >
-                {theme === "light"
-                  ? "Day"
-                  : theme === "dark"
-                    ? "Night"
-                    : "Paper"}
-              </button>
-            ))}
-          </div>
+          <ThemeChoices
+            selected={preferences.theme}
+            onChange={(theme) => onPreferences({ ...preferences, theme })}
+          />
           <p className="small muted">
             Clearing this site's browser data removes the library. Backups also
             help when switching phones or moving to a new site address.

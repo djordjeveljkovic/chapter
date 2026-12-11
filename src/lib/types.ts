@@ -1,3 +1,5 @@
+import type { Theme } from "./themes";
+
 export interface Source {
   owner: string;
   repo: string;
@@ -89,7 +91,7 @@ export interface UpdateStatus {
   error?: string;
 }
 export interface Preferences {
-  theme: "light" | "dark" | "sepia";
+  theme: Theme;
   fontSize: number;
   lineHeight: number;
   width: number;

@@ -28,7 +28,7 @@ await writeFile(
       scope: base,
       display: "standalone",
       background_color: "#f8f7f2",
-      theme_color: "#364838",
+      theme_color: "#f8f7f2",
       lang: "en",
       icons: [
         {
